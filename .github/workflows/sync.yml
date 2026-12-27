@@ -1,0 +1,22 @@
+name: Sincronizar con el repositorio de origen
+# Cada lunes aplica los cambios nuevos del repositorio personal en una rama
+# aparte y abre un pull request. Nunca toca main directamente.
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGEN: https://github.com/AlexisSGalarza/school-management-Frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash .github/sincronizar.sh
